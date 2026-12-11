@@ -1,0 +1,47 @@
+# Git
+.git/
+.gitignore
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+
+# Документация
+*.md
+docs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Отчёты и логи
+reports/
+*.log
+YT-DPI_Report.*
+YT-DPI_Debug.log
+
+# Конфигурация (монтируется через volume)
+config/
+targets.txt
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Временные файлы
+*.tmp
+*.bak
+*~
