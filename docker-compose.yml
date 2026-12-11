@@ -1,0 +1,57 @@
+services:
+  # Интерактивный режим (по умолчанию)
+  yt-dpi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: yt-dpi:latest
+    container_name: yt-dpi
+    
+    # Полный доступ к сети
+    network_mode: host
+    
+    # Capabilities для сетевых операций
+    cap_add:
+      - NET_RAW
+    
+    # Volumes
+    volumes:
+      - ./reports:/app/reports
+      - ./config:/home/ytdpi/.config/yt-dpi
+    
+    # Переменные окружения
+    environment:
+      - YT_DPI_DEBUG=0
+      - TZ=Europe/Moscow
+    
+    # ОБЯЗАТЕЛЬНО для интерактивного режима
+    stdin_open: true
+    tty: true
+    
+    # Не перезапускать
+    restart: "no"
+    
+    # Команда по умолчанию — интерактивный TUI
+    # (CMD в Dockerfile пустой, ENTRYPOINT запускает yt-dpi.py)
+
+  # Batch режим (для CI/CD)
+  yt-dpi-batch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: yt-dpi:latest
+    container_name: yt-dpi-batch
+    network_mode: host
+    cap_add:
+      - NET_RAW
+    volumes:
+      - ./reports:/app/reports
+      - ./config:/home/ytdpi/.config/yt-dpi
+    environment:
+      - YT_DPI_DEBUG=0
+      - TZ=Europe/Moscow
+    restart: "no"
+    profiles:
+      - batch
+    # Batch режим с отчётами
+    command: ["--batch", "--json", "/app/reports/report.json", "--report", "/app/reports/report.txt"]
